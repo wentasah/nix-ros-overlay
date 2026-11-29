@@ -285,6 +285,13 @@ with rosSelf.lib; {
     '';
   });
 
+  py-trees-ros-tutorials = rosSuper.py-trees-ros-tutorials.overrideAttrs ({
+    nativeBuildInputs ? [], ...
+  }: {
+    # setup.py uses distutils, which was removed from Python 3.12
+    nativeBuildInputs = nativeBuildInputs ++ [ rosSelf.python3Packages.distutils ];
+  });
+
   python-cmake-module = rosSuper.python-cmake-module.overrideAttrs ({ ... }: let
     python3 = rosSelf.python3;
     libExt = self.stdenv.hostPlatform.extensions.sharedLibrary;
