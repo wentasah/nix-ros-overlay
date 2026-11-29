@@ -216,6 +216,13 @@ with rosSelf.lib; {
     cmakeFlags = cmakeFlags ++ [ "-DDOWNLOAD_TOML_LIB=OFF" ];
   });
 
+  lanelet2-python = rosSuper.lanelet2-python.overrideAttrs ({
+    nativeBuildInputs ? [], ...
+  }: {
+    # CMake uses distutils, which was removed from Python 3.12
+    nativeBuildInputs = nativeBuildInputs ++ [ rosSelf.python3Packages.distutils ];
+  });
+
   libcamera = rosSuper.libcamera.overrideAttrs ({
     postPatch ? "",
     nativeBuildInputs ? [], ...
